@@ -296,123 +296,245 @@
     </nav>
 
     <!-- HERO SECTION -->
-    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
-        <img src="https://source.unsplash.com/random/1200x800/?bangladesh,tea,river" alt="Bangladesh" class="absolute inset-0 w-full h-full object-cover">
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <img src="https://source.unsplash.com/random/1600x1000/?bangladesh,tea,river,nature" alt="Bangladesh" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 hero-overlay"></div>
         
-        <div class="relative z-10 text-center max-w-3xl mx-auto px-6">
-            <h2 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+        <!-- Decorative elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 floating"></div>
+        <div class="absolute bottom-20 right-10 w-72 h-72 bg-emerald-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 floating" style="animation-delay: 1s;"></div>
+        
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-6 py-20">
+            <div class="inline-block mb-6 px-4 py-2 bg-red-600/20 backdrop-blur-md rounded-full border border-red-300/30">
+                <span class="text-red-100 font-semibold text-sm">🇧🇩 Welcome to Bangladesh</span>
+            </div>
+            
+            <h2 class="text-5xl md:text-7xl font-black text-white mb-8 leading-tight drop-shadow-lg">
                 Discover Beautiful Bangladesh with 100% Safety
             </h2>
-            <p class="text-xl md:text-2xl text-emerald-100 mb-8">
+            <p class="text-xl md:text-2xl text-emerald-50 mb-4 drop-shadow-md">
                 Your Gateway to 64 Districts with Verified Local Ambassadors
             </p>
+            <p class="text-lg text-emerald-100 mb-12 max-w-2xl mx-auto drop-shadow-md">
+                From airport pickup to local exploration, we handle everything for international travelers
+            </p>
             
-            <!-- Search Bar -->
-            <div class="flex gap-2 max-w-md mx-auto">
-                <input 
-                    type="text" 
-                    placeholder="Which district do you want to visit?" 
-                    class="flex-1 px-6 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
-                >
-                <button class="btn-green text-white px-8 py-3 rounded-lg font-semibold">
+            <!-- Search Bar with Enhanced Design -->
+            <div class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto mb-8">
+                <div class="flex-1 relative">
+                    <input 
+                        type="text" 
+                        placeholder="Which district do you want to visit?" 
+                        class="w-full px-6 py-4 rounded-xl focus:outline-none focus:ring-4 focus:ring-red-600 shadow-lg backdrop-blur-sm bg-white/90"
+                    >
+                    <i class="fas fa-map-marker-alt absolute right-4 top-1/2 transform -translate-y-1/2 text-emerald-600"></i>
+                </div>
+                <button class="btn-green text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg">
                     <i class="fas fa-search"></i>
+                    <span>Explore</span>
                 </button>
             </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
+                    <p class="text-3xl font-bold text-red-300">64</p>
+                    <p class="text-emerald-100 text-sm font-medium">Districts</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
+                    <p class="text-3xl font-bold text-red-300">5K+</p>
+                    <p class="text-emerald-100 text-sm font-medium">Happy Guests</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
+                    <p class="text-3xl font-bold text-red-300">24/7</p>
+                    <p class="text-emerald-100 text-sm font-medium">Support</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl opacity-75"></i>
         </div>
     </section>
 
     <!-- 64 AMBASSADORS SECTION -->
-    <section id="ambassadors" class="py-20 px-4 md:px-0">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-4">
+    <section id="ambassadors" class="py-24 px-4 md:px-0 bg-white relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-50 rounded-full -mr-48 -mt-48 opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <div class="inline-block mb-4 px-4 py-2 bg-red-100 rounded-full">
+                    <span class="text-red-600 font-bold text-sm">MEET YOUR GUARDIANS</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-emerald-900 mb-6">
                     64 Districts, 64 Guardians
                 </h2>
-                <p class="text-lg text-gray-600">
-                    Meet our verified guides who represent their districts with pride and expertise
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Meet our verified, government-registered guides who represent their districts with pride and provide authentic local experiences
                 </p>
             </div>
             
             <!-- Ambassador Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Ambassador Card 1 -->
-                <div class="ambassador-card card-hover">
-                    <img src="https://source.unsplash.com/random/300x200/?man,bangladeshi" alt="Ambassador" class="ambassador-photo">
+                <div class="ambassador-card card-hover group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/400x280/?man,bangladeshi,portrait" alt="Ambassador" class="ambassador-photo group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-3 right-3 flex gap-2">
+                            <span class="badge-verified"><i class="fas fa-check-circle mr-1"></i>Verified</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white text-xs font-semibold">Expert Guide</p>
+                        </div>
+                    </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <div>
                                 <h3 class="text-lg font-bold text-emerald-900">Rahim Ahmed</h3>
-                                <p class="text-sm text-gray-600">Sylhet District</p>
+                                <p class="text-sm text-gray-600 font-medium">📍 Sylhet District</p>
                             </div>
-                            <span class="badge-verified">Verified</span>
                         </div>
-                        <p class="text-sm text-gray-600 mb-4">Tea gardens & nature specialist with 8+ years experience</p>
-                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
-                            View Profile
-                        </button>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="text-xs text-gray-500 ml-2">(4.9 • 127 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Tea gardens & nature specialist with 8+ years experience guiding international tourists</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                                <i class="fas fa-eye mr-1"></i>Profile
+                            </button>
+                            <button class="flex-1 btn-red text-white py-2 rounded-lg font-semibold">
+                                <i class="fas fa-calendar mr-1"></i>Book
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Ambassador Card 2 -->
-                <div class="ambassador-card card-hover">
-                    <img src="https://source.unsplash.com/random/300x200/?man,asian" alt="Ambassador" class="ambassador-photo">
+                <div class="ambassador-card card-hover group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/400x280/?man,asian,portrait" alt="Ambassador" class="ambassador-photo group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-3 right-3 flex gap-2">
+                            <span class="badge-verified"><i class="fas fa-check-circle mr-1"></i>Verified</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white text-xs font-semibold">Expert Guide</p>
+                        </div>
+                    </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <div>
                                 <h3 class="text-lg font-bold text-emerald-900">Karim Hassan</h3>
-                                <p class="text-sm text-gray-600">Chittagong District</p>
+                                <p class="text-sm text-gray-600 font-medium">📍 Chittagong District</p>
                             </div>
-                            <span class="badge-verified">Verified</span>
                         </div>
-                        <p class="text-sm text-gray-600 mb-4">Hill tracts & coastal tourism guide with local insight</p>
-                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
-                            View Profile
-                        </button>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="text-xs text-gray-500 ml-2">(5.0 • 156 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Hill tracts & coastal tourism guide with extensive local knowledge of hidden gems</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                                <i class="fas fa-eye mr-1"></i>Profile
+                            </button>
+                            <button class="flex-1 btn-red text-white py-2 rounded-lg font-semibold">
+                                <i class="fas fa-calendar mr-1"></i>Book
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Ambassador Card 3 -->
-                <div class="ambassador-card card-hover">
-                    <img src="https://source.unsplash.com/random/300x200/?portrait,male" alt="Ambassador" class="ambassador-photo">
+                <div class="ambassador-card card-hover group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/400x280/?portrait,male,bangladeshi" alt="Ambassador" class="ambassador-photo group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-3 right-3 flex gap-2">
+                            <span class="badge-verified"><i class="fas fa-check-circle mr-1"></i>Verified</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white text-xs font-semibold">Expert Guide</p>
+                        </div>
+                    </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <div>
                                 <h3 class="text-lg font-bold text-emerald-900">Arjun Roy</h3>
-                                <p class="text-sm text-gray-600">Dhaka District</p>
+                                <p class="text-sm text-gray-600 font-medium">📍 Dhaka District</p>
                             </div>
-                            <span class="badge-verified">Verified</span>
                         </div>
-                        <p class="text-sm text-gray-600 mb-4">Urban explorer & cultural heritage specialist</p>
-                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
-                            View Profile
-                        </button>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star-half-alt"></i></span>
+                            <span class="text-xs text-gray-500 ml-2">(4.8 • 98 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Urban explorer & cultural heritage specialist showcasing Dhaka's vibrant history</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                                <i class="fas fa-eye mr-1"></i>Profile
+                            </button>
+                            <button class="flex-1 btn-red text-white py-2 rounded-lg font-semibold">
+                                <i class="fas fa-calendar mr-1"></i>Book
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Ambassador Card 4 -->
-                <div class="ambassador-card card-hover">
-                    <img src="https://source.unsplash.com/random/300x200/?man,beard" alt="Ambassador" class="ambassador-photo">
+                <div class="ambassador-card card-hover group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/400x280/?man,beard,outdoor" alt="Ambassador" class="ambassador-photo group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-3 right-3 flex gap-2">
+                            <span class="badge-verified"><i class="fas fa-check-circle mr-1"></i>Verified</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white text-xs font-semibold">Expert Guide</p>
+                        </div>
+                    </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <div>
                                 <h3 class="text-lg font-bold text-emerald-900">Tanvir Islam</h3>
-                                <p class="text-sm text-gray-600">Khulna District</p>
+                                <p class="text-sm text-gray-600 font-medium">📍 Khulna District</p>
                             </div>
-                            <span class="badge-verified">Verified</span>
                         </div>
-                        <p class="text-sm text-gray-600 mb-4">Sundarbans & wildlife adventure guide</p>
-                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
-                            View Profile
-                        </button>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="rating-star"><i class="fas fa-star"></i></span>
+                            <span class="text-xs text-gray-500 ml-2">(4.9 • 142 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Sundarbans & wildlife adventure guide with conservation expertise</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                                <i class="fas fa-eye mr-1"></i>Profile
+                            </button>
+                            <button class="flex-1 btn-red text-white py-2 rounded-lg font-semibold">
+                                <i class="fas fa-calendar mr-1"></i>Book
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
             
             <!-- View All Button -->
-            <div class="text-center mt-12">
-                <button class="btn-red text-white px-10 py-3 rounded-lg font-semibold">
-                    View All 64 Ambassadors
+            <div class="text-center mt-16">
+                <button class="btn-red text-white px-12 py-4 rounded-lg font-bold text-lg shadow-lg">
+                    <i class="fas fa-users mr-2"></i>Meet All 64 Ambassadors
                 </button>
             </div>
         </div>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Point BD - Complete Travel Solution for Bangladesh</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.8) 0%, rgba(20, 83, 45, 0.9) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-red {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+        
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        }
+        
+        .btn-green {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(4, 120, 87, 0.3);
+        }
+        
+        .btn-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(4, 120, 87, 0.4);
+        }
+        
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(4, 120, 87, 0.1);
+        }
+        
+        .badge-verified {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+        
+        .ambassador-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e5e7eb;
+            backdrop-filter: blur(10px);
+        }
+        
+        .ambassador-photo {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            position: relative;
+        }
+        
+        .rating-star {
+            color: #fbbf24;
+            font-size: 14px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #047857 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-left: 4px solid #dc2626;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            border-left-color: #047857;
+            transform: translateX(5px);
+        }
+        
+        .price-card {
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .price-card:hover {
+            border-color: #047857;
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(4, 120, 87, 0.1);
+        }
+        
+        .price-card.featured {
+            border-color: #dc2626;
+            transform: scale(1.08);
+            box-shadow: 0 25px 50px rgba(220, 38, 38, 0.15);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: #dc2626;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #047857;
+        }
+        
+        .testimonial-card {
+            border-radius: 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #047857;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+            }
+        }
+        
+        .gradient-section {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+        }
+        
+        .tour-package-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .tour-package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .package-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc2626;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- NAVBAR -->
+    <nav class="gradient-section text-white sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-red-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-black tracking-tight">All Point BD</h1>
+                        <p class="text-xs text-emerald-100">Your Travel Companion</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-red-300 transition duration-300 font-medium">Home</a>
+                    <a href="#ambassadors" class="hover:text-red-300 transition duration-300 font-medium">64 Ambassadors</a>
+                    <a href="#services" class="hover:text-red-300 transition duration-300 font-medium">Services</a>
+                    <a href="#packages" class="hover:text-red-300 transition duration-300 font-medium">Tour Packages</a>
+                    <a href="#contact" class="hover:text-red-300 transition duration-300 font-medium">Contact</a>
+                </div>
+                
+                <!-- Right Section -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <!-- Language Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-emerald-800 transition">
+                            <i class="fas fa-globe text-sm"></i>
+                            <span class="text-sm font-medium">EN</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Emergency Button -->
+                    <button class="btn-red text-white px-6 py-2 rounded-lg font-bold text-sm pulse-ring">
+                        <i class="fas fa-phone mr-2"></i>Emergency
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-2xl hover:text-red-300 transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://source.unsplash.com/random/1200x800/?bangladesh,tea,river" alt="Bangladesh" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <div class="relative z-10 text-center max-w-3xl mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Discover Beautiful Bangladesh with 100% Safety
+            </h2>
+            <p class="text-xl md:text-2xl text-emerald-100 mb-8">
+                Your Gateway to 64 Districts with Verified Local Ambassadors
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="flex gap-2 max-w-md mx-auto">
+                <input 
+                    type="text" 
+                    placeholder="Which district do you want to visit?" 
+                    class="flex-1 px-6 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                >
+                <button class="btn-green text-white px-8 py-3 rounded-lg font-semibold">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 64 AMBASSADORS SECTION -->
+    <section id="ambassadors" class="py-20 px-4 md:px-0">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-4">
+                    64 Districts, 64 Guardians
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Meet our verified guides who represent their districts with pride and expertise
+                </p>
+            </div>
+            
+            <!-- Ambassador Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Ambassador Card 1 -->
+                <div class="ambassador-card card-hover">
+                    <img src="https://source.unsplash.com/random/300x200/?man,bangladeshi" alt="Ambassador" class="ambassador-photo">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-emerald-900">Rahim Ahmed</h3>
+                                <p class="text-sm text-gray-600">Sylhet District</p>
+                            </div>
+                            <span class="badge-verified">Verified</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Tea gardens & nature specialist with 8+ years experience</p>
+                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Ambassador Card 2 -->
+                <div class="ambassador-card card-hover">
+                    <img src="https://source.unsplash.com/random/300x200/?man,asian" alt="Ambassador" class="ambassador-photo">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-emerald-900">Karim Hassan</h3>
+                                <p class="text-sm text-gray-600">Chittagong District</p>
+                            </div>
+                            <span class="badge-verified">Verified</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Hill tracts & coastal tourism guide with local insight</p>
+                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Ambassador Card 3 -->
+                <div class="ambassador-card card-hover">
+                    <img src="https://source.unsplash.com/random/300x200/?portrait,male" alt="Ambassador" class="ambassador-photo">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-emerald-900">Arjun Roy</h3>
+                                <p class="text-sm text-gray-600">Dhaka District</p>
+                            </div>
+                            <span class="badge-verified">Verified</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Urban explorer & cultural heritage specialist</p>
+                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Ambassador Card 4 -->
+                <div class="ambassador-card card-hover">
+                    <img src="https://source.unsplash.com/random/300x200/?man,beard" alt="Ambassador" class="ambassador-photo">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-emerald-900">Tanvir Islam</h3>
+                                <p class="text-sm text-gray-600">Khulna District</p>
+                            </div>
+                            <span class="badge-verified">Verified</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Sundarbans & wildlife adventure guide</p>
+                        <button class="w-full border-2 border-emerald-700 text-emerald-700 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View All Button -->
+            <div class="text-center mt-12">
+                <button class="btn-red text-white px-10 py-3 rounded-lg font-semibold">
+                    View All 64 Ambassadors
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL-IN-ONE SERVICES SECTION -->
+    <section id="services" class="py-20 px-4 md:px-0 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-4">
+                    Complete Foreigner Support
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Everything you need for a seamless journey across Bangladesh
+                </p>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <!-- Service 1: SIM Card -->
+                <div class="text-center card-hover p-8">
+                    <div class="icon-circle mb-4">
+                        <i class="fas fa-sim-card text-3xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">SIM & Connectivity</h3>
+                    <p class="text-gray-600">Pre-activated BD SIM card on arrival with instant data access</p>
+                </div>
+                
+                <!-- Service 2: Halal Food -->
+                <div class="text-center card-hover p-8">
+                    <div class="icon-circle mb-4">
+                        <i class="fas fa-utensils text-3xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">Halal Food Guide</h3>
+                    <p class="text-gray-600">Find verified Halal, Vegan & Hygienic food spots everywhere</p>
+                </div>
+                
+                <!-- Service 3: Transport -->
+                <div class="text-center card-hover p-8">
+                    <div class="icon-circle mb-4">
+                        <i class="fas fa-car text-3xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">Transport</h3>
+                    <p class="text-gray-600">Secure car rentals, boats & helicopter bookings available</p>
+                </div>
+                
+                <!-- Service 4: Accommodation -->
+                <div class="text-center card-hover p-8">
+                    <div class="icon-circle mb-4">
+                        <i class="fas fa-hotel text-3xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">Accommodation</h3>
+                    <p class="text-gray-600">Hotels vetted for foreigner security & comfort</p>
+                </div>
+                
+                <!-- Service 5: Security -->
+                <div class="text-center card-hover p-8">
+                    <div class="icon-circle mb-4">
+                        <i class="fas fa-shield-alt text-3xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">24/7 Security</h3>
+                    <p class="text-gray-600">Direct line to Tourist Police & emergency support always</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section class="py-20 px-4 md:px-0 bg-gray-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Trust Badge 1 -->
+                <div class="text-center">
+                    <div class="bg-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-4xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-2">Government Registered</h3>
+                    <p class="text-gray-600">Officially recognized by Bangladesh Tourism Board</p>
+                </div>
+                
+                <!-- Trust Badge 2 -->
+                <div class="text-center">
+                    <div class="bg-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-4xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-2">Trusted by Foreigners</h3>
+                    <p class="text-gray-600">5000+ happy international travelers in the last year</p>
+                </div>
+                
+                <!-- Trust Badge 3 -->
+                <div class="text-center">
+                    <div class="bg-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-4xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Round-the-clock assistance in multiple languages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-20 px-4 md:px-0 bg-emerald-900 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Explore Bangladesh?</h2>
+            <p class="text-xl text-emerald-100 mb-8">
+                Connect with our verified ambassadors and experience Bangladesh like never before
+            </p>
+            <button class="btn-red text-white px-12 py-4 rounded-lg font-semibold text-lg">
+                <i class="fas fa-rocket mr-2"></i>Get Started Now
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-900 text-white py-12 px-4 md:px-0">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- About -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">All Point BD</h4>
+                    <p class="text-emerald-100 text-sm">Your complete travel solution for experiencing authentic Bangladesh</p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-emerald-100 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition">Ambassadors</a></li>
+                        <li><a href="#" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-emerald-100 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-emerald-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-emerald-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-emerald-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-emerald-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-emerald-700 my-8"></div>
+            
+            <!-- Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-emerald-100 text-sm">
+                <p>&copy; 2025 All Point BD. All rights reserved.</p>
+                <p>In coordination with <span class="font-semibold text-white">Bangladesh Tourism Board</span></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
